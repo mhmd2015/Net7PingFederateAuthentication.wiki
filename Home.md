@@ -76,10 +76,71 @@ app.UseAuthorization();
 
 **Client Project:**
 
-Add the folder Authentication to the project
+* Add the folder "Authentication" to the project
+
+* Add UserState.razor page to the that folder
+```csharp
+
+@inject HttpClient Http
+
+<div style="float:right;" class="userState">
+    <ul class="nav">
+        @if (isAuthenticated)
+        {
+            <li class="nav-link">
+                <div class="loginuser" upn="@userName">@userName</div>
+            </li>
+            <li class="nav-link">
+                <a href="/Account/SignOut" id="loginLink">Sign out</a>
+            </li>
+        }
+        else
+        {
+            <li class="nav-link">
+                <a href="/Account/SignIn" id="loginLink">Sign in</a>
+            </li>
+        }
+    </ul>
+</div>
+
+```
+and this is code part:
+
+```csharp
+@code {
+
+    private bool isAuthenticated = false;
+    private string userName{get;set;}
+
+    protected override async Task OnInitializedAsync()
+    {
+        userName="";
+        var ret = await Http.GetStringAsync("Account/IsAuthenticated");
+        if (ret != "")
+        {
+            isAuthenticated = true;
+            userName = ret;
+        }
+        else
+            isAuthenticated = false;
+    }
+}
+
+
+
+```
 
 
 Add <UserStatus /> to the layout page
 ```charp
 <MasterBlazor.App.Client.Authentication.UserState/>
+```
+
+When signout it will return to the home page, but in case a special page requires just add another inside the "Authenticaion" folder:
+
+```csharp
+@page "/signout"
+<h2><a href="/">Home</a></h2>
+<h3>You are signed out successfully.</h3>
+
 ```
