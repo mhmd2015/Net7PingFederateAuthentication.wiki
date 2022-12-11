@@ -136,7 +136,10 @@ Add <UserStatus /> to the layout page
 <MasterBlazor.App.Client.Authentication.UserState/>
 ```
 
-When signout it will return to the home page, but in case a special page requires just add another inside the "Authenticaion" folder:
+When signout it will return to the home page, but in case a special page requires just add another .razor inside the "Authenticaion" folder:
+
+
+Signout.razor:
 
 ```csharp
 @page "/signout"
