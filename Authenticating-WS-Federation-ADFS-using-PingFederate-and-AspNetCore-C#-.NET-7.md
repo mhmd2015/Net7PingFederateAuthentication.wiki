@@ -1,4 +1,4 @@
-In this post, I will give a brief about ADFS and SSO then will discuss how to authenticate WS-Federation ADFS (Active Directory Federated Services) using PingFederate and AspNetCore C# .NET 7.
+In this post, I will give a brief about ADFS and SSO then will discuss how to authenticate WS-Federation ADFS (Active Directory Federated Services) using PingFederate and AspNetCore C# .NET 7 using MasterBlazor NuGet.
 
 **WS-Federation ADFS** is a protocol that enables single sign-on (SSO) across multiple systems and applications. It allows users to authenticate once and access multiple systems and applications without having to re-enter their credentials.
 
